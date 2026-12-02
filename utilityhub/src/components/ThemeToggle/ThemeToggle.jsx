@@ -1,25 +1,15 @@
-import { useEffect, useState } from "react";
+import { useTheme } from "../../hooks/useTheme";
 import "./ThemeToggle.css";
 
-function ThemeToggle() {
-  const [theme, setTheme] = useState("light");
-
-  useEffect(() => {
-    document.body.className = theme;
-  }, [theme]);
-
-  function toggleTheme() {
-    setTheme((currentTheme) =>
-      currentTheme === "light" ? "dark" : "light"
-    );
-  }
-
+export default function ThemeToggle() {
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === "dark";
   return (
-    <button className="theme-toggle" type="button" onClick={toggleTheme}>
-      <span>{theme === "light" ? "🌙" : "☀️"}</span>
-      {theme === "light" ? "Dark" : "Light"}
+    <button className="theme-toggle" type="button" onClick={toggleTheme}
+      aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+      aria-pressed={isDark}>
+      <span aria-hidden="true">{isDark ? "☀" : "☾"}</span>
+      <span>{isDark ? "Light mode" : "Dark mode"}</span>
     </button>
   );
 }
-
-export default ThemeToggle;

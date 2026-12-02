@@ -1,16 +1,25 @@
-# React + Vite
+# ToolNest
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple, responsive collection of everyday calculators and developer utilities.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Install Node.js (LTS).
+2. Open this project folder in VS Code.
+3. Open the integrated terminal and run:
 
-## React Compiler
+   ```bash
+   npm install
+   npm run dev -- --host 127.0.0.1 --port 3000 --strictPort
+   ```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+4. Open http://127.0.0.1:3000/ in your browser.
 
-## Expanding the ESLint configuration
+## Production build
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run build
+npm run preview -- --host 127.0.0.1 --port 3000 --strictPort
+```
+
+The directory uses a restrained light interface inspired by the supplied reference: neutral background, white cards, subtle borders, simple search and category filters. The non-working dark/light theme switch has been removed rather than exposing a broken control. Existing utility routes and their implementations are retained.

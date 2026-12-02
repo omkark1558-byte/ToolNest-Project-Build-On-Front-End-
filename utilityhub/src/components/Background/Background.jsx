@@ -1,17 +1,1 @@
-import "./Background.css";
-
-function Background() {
-  return (
-    <div className="background">
-      <div className="blob blob1"></div>
-
-      <div className="blob blob2"></div>
-
-      <div className="blob blob3"></div>
-
-      <div className="grid-pattern"></div>
-    </div>
-  );
-}
-
-export default Background;
+export default function Background(){ return null; }

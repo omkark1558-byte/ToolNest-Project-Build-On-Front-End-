@@ -5,6 +5,7 @@ import "./PasswordGenerator.css";
 function PasswordGenerator() {
   const [length, setLength] = useState(12);
   const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
 
   function generatePassword() {
     const chars =
@@ -13,11 +14,12 @@ function PasswordGenerator() {
     let newPassword = "";
 
     for (let i = 0; i < length; i++) {
-      const randomIndex = Math.floor(Math.random() * chars.length);
+      const randomIndex = crypto.getRandomValues(new Uint32Array(1))[0] % chars.length;
       newPassword += chars[randomIndex];
     }
 
     setPassword(newPassword);
+    setMessage("");
   }
 
   async function copyPassword() {
@@ -60,6 +62,7 @@ function PasswordGenerator() {
           Generate Password
         </button>
 
+        {message && <p role="status">{message}</p>}
         {password && (
           <div className="password-result">
             <h2>Your Password</h2>
