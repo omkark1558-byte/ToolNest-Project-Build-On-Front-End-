@@ -1,401 +1,62 @@
-import { Link } from "react-router-dom";
-import "./Dashboard.css";
 import { useMemo, useState } from "react";
-import { FaSearch } from "react-icons/fa";
-import { FaFileAlt } from "react-icons/fa";
+import { Link } from "react-router-dom";
+import { FaSearch, FaCalculator, FaCalendarAlt, FaExchangeAlt, FaQrcode, FaLock, FaCode, FaFileAlt, FaPalette, FaFileWord, FaUsers, FaGlobe, FaPercentage, FaRulerCombined, FaUniversity, FaArrowRight } from "react-icons/fa";
+import "./Dashboard.css";
 
-import {
-  FaMoneyBillWave,
-  FaCalendarAlt,
-  FaPalette,
-  FaExchangeAlt,
-  FaUniversity,
-  FaQrcode,
-  FaLock,
-  FaFileCode,
-  FaCode,
-  FaUsers,
-  FaGlobe,
-  FaPercentage,
-  FaRulerCombined,
-} from "react-icons/fa";
+const tools = [
+  { name: "GST Calculator", description: "Calculate GST amounts, tax values and totals in seconds.", category: "Finance", path: "/gst-calculator", icon: <FaCalculator /> },
+  { name: "Age Calculator", description: "Find your exact age in years, months and days.", category: "Everyday", path: "/age-calculator", icon: <FaCalendarAlt /> },
+  { name: "Currency Converter", description: "Convert amounts between commonly used currencies.", category: "Finance", path: "/currency-converter", icon: <FaExchangeAlt /> },
+  { name: "EMI Calculator", description: "Estimate monthly loan payments and total interest.", category: "Finance", path: "/emi-calculator", icon: <FaUniversity /> },
+  { name: "QR Code Generator", description: "Create and download a QR code from your text or link.", category: "Developer", path: "/qr-generator", icon: <FaQrcode /> },
+  { name: "Password Generator", description: "Generate a strong password with your chosen settings.", category: "Developer", path: "/password-generator", icon: <FaLock /> },
+  { name: "JSON Formatter", description: "Format, validate and minify JSON data with ease.", category: "Developer", path: "/json-formatter", icon: <FaCode /> },
+  { name: "Word Counter", description: "Count words, characters, sentences and reading time.", category: "Writing", path: "/word-counter", icon: <FaFileWord /> },
+  { name: "Resume Builder", description: "Create a clean resume and preview it as you edit.", category: "Writing", path: "/resume-builder", icon: <FaFileAlt /> },
+  { name: "Color Palette", description: "Generate simple colour palettes and copy colour codes.", category: "Design", path: "/color-palette-generator", icon: <FaPalette /> },
+  { name: "Split Bill Calculator", description: "Split a shared bill fairly between people.", category: "Everyday", path: "/split-bill-calculator", icon: <FaUsers /> },
+  { name: "Meta Tag Generator", description: "Create basic SEO meta tags for a web page.", category: "Developer", path: "/meta-tag-generator", icon: <FaGlobe /> },
+  { name: "Tip Calculator", description: "Calculate a tip and each person's share.", category: "Finance", path: "/tip-calculator", icon: <FaPercentage /> },
+  { name: "Unit Converter", description: "Convert common length, weight and other units.", category: "Everyday", path: "/unit-converter", icon: <FaRulerCombined /> },
+];
+const categories = ["All tools", "Finance", "Developer", "Everyday", "Writing", "Design"];
 
-const featuredTools = [
-  {
-    title: "GST Calculator",
-    desc: "Calculate GST instantly.",
-    path: "/gst-calculator",
-    icon: <FaMoneyBillWave />,
-  },
-  {
-    title: "Age Calculator",
-    desc: "Calculate your exact age.",
-    path: "/age-calculator",
-    icon: <FaCalendarAlt />,
-  },
-  {
-    title: "Currency Converter",
-    desc: "Live currency conversion.",
-    path: "/currency-converter",
-    icon: <FaExchangeAlt />,
-  },
-  {
-    title: "QR Generator",
-    desc: "Generate QR codes.",
-    path: "/qr-generator",
-    icon: <FaQrcode />,
-  },
-  {
-    title: "Password Generator",
-    desc: "Generate secure passwords.",
-    path: "/password-generator",
-    icon: <FaLock />,
-  },
-  {
-    title: "JSON Formatter",
-    desc: "Format JSON beautifully.",
-    path: "/json-formatter",
-    icon: <FaCode />,
-  },
-];
-const allTools = [
-  { name: "GST Calculator", path: "/gst-calculator", icon: <FaMoneyBillWave /> },
-  { name: "Age Calculator", path: "/age-calculator", icon: <FaCalendarAlt /> },
-  { name: "Color Palette", path: "/color-palette-generator", icon: <FaPalette /> },
-  { name: "Currency Converter", path: "/currency-converter", icon: <FaExchangeAlt /> },
-  { name: "EMI Calculator", path: "/emi-calculator", icon: <FaUniversity /> },
-  { name: "QR Generator", path: "/qr-generator", icon: <FaQrcode /> },
-  { name: "Password Generator", path: "/password-generator", icon: <FaLock /> },
-  { name: "Word Counter", path: "/word-counter", icon: <FaFileCode /> },
-  { name: "JSON Formatter", path: "/json-formatter", icon: <FaCode /> },
-  { name: "Split Bill", path: "/split-bill-calculator", icon: <FaUsers /> },
-  { name: "Meta Tag Generator", path: "/meta-tag-generator", icon: <FaGlobe /> },
-  { name: "Tip Calculator", path: "/tip-calculator", icon: <FaPercentage /> },
-  { name: "Unit Converter", path: "/unit-converter", icon: <FaRulerCombined /> },
-  { name: "Resume Builder", path: "/resume-builder", icon: <FaFileAlt /> }
-];
-const faqs = [
-  {
-    question: "Is ToolNest free?",
-    answer: "Yes, every tool is completely free to use."
-  },
-  {
-    question: "Do I need to create an account?",
-    answer: "No. You can use all tools without signing in."
-  },
-  {
-    question: "Can I use ToolNest on mobile?",
-    answer: "Yes. ToolNest is fully responsive."
-  },
-  {
-    question: "Will more tools be added?",
-    answer: "Yes. New tools will be added regularly."
-  }
-];
-
-function Dashboard() {
-  const [activeIndex, setActiveIndex] = useState(null);
+export default function Dashboard() {
   const [search, setSearch] = useState("");
-  const filteredTools = useMemo(() => {
-    return allTools.filter((tool) =>
-      tool.name.toLowerCase().includes(search.toLowerCase())
-    );
-  }, [search]);
-  return (
-
-    <main className="dashboard">
-
-
-      <div className="bg-glow glow1"></div>
-      <div className="bg-glow glow2"></div>
-      <div className="bg-glow glow3"></div>
-
-      <section className="hero">
-        <div className="hero-badge">
-          🚀 13 Free Utility Tools
-        </div>
-
-        <h1>
-          Welcome to <span>ToolNest</span>
-        </h1>
-
-        <p>
-          Free calculators, generators and developer tools in one place.
-        </p>
-
-        <div className="hero-buttons">
-          <a href="#categories" className="primary-btn">
-            Explore Tools
-          </a>
-
-          <a href="#faq" className="secondary-btn">
-            Learn More
-          </a>
-        </div>
-      </section>
-      <section className="search-section">
-        <div className="search-box">
-
-          <FaSearch className="search-icon" />
-
-          <input
-            type="text"
-            placeholder="Search any tool..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-
-        </div>
-      </section>
-
-      <section id="categories" className="categories">
-
-        <h2 className="section-title">
-          Explore <span>All Tools</span>
-        </h2> <div className="category-grid">
-
-          {filteredTools.map((tool, index) => (
-
-            <Link
-              key={index}
-              to={tool.path}
-              className="category-item"
-            >
-
-              <div className="tool-icon">
-                {tool.icon}
-              </div>
-
-              <span>{tool.name}</span>
-
-            </Link>
-
-          ))}
-
-        </div>
-
-      </section>
-      <section className="stats">
-
-        <div className="stat-card">
-          <h2>14+</h2>
-          <p>Free Tools</p>
-        </div>
-
-        <div className="stat-card">
-          <h2>100%</h2>
-          <p>Free Forever</p>
-        </div>
-
-        <div className="stat-card">
-          <h2>Fast</h2>
-          <p>Instant Results</p>
-        </div>
-
-        <div className="stat-card">
-          <h2>Secure</h2>
-          <p>No Data Stored</p>
-        </div>
-
-      </section>
-      <section className="trusted">
-        <p className="trusted-title">Trusted by Developers Worldwide</p>
-
-        <div className="trusted-grid">
-
-          <div className="trusted-card">
-            <h2>12+</h2>
-            <span>Developer Tools</span>
-          </div>
-
-          <div className="trusted-card">
-            <h2>100%</h2>
-            <span>Free Access</span>
-          </div>
-
-          <div className="trusted-card">
-            <h2>Fast</h2>
-            <span>Instant Results</span>
-          </div>
-
-          <div className="trusted-card">
-            <h2>24/7</h2>
-            <span>Always Available</span>
-          </div>
-
-        </div>
-      </section>
-      <section className="features">
-
-        <h2 className="section-title">
-          Why Choose <span>ToolNest?</span>
-        </h2>
-
-        <div className="features-grid">
-
-          <div className="feature-card">
-            <div className="feature-icon">⚡</div>
-            <h3>Lightning Fast</h3>
-            <p>Get instant results without waiting.</p>
-          </div>
-
-          <div className="feature-card">
-            <div className="feature-icon">🔒</div>
-            <h3>Secure</h3>
-            <p>Your data never leaves your browser.</p>
-          </div>
-
-          <div className="feature-card">
-            <div className="feature-icon">📱</div>
-            <h3>Responsive</h3>
-            <p>Works perfectly on mobile and desktop.</p>
-          </div>
-
-          <div className="feature-card">
-            <div className="feature-icon">🎯</div>
-            <h3>Easy to Use</h3>
-            <p>Simple interface with modern design.</p>
-          </div>
-
-        </div>
-
-      </section>
-
-      <section className="testimonials">
-
-        <h2 className="section-title">
-          What Users Say
-        </h2>
-
-        <div className="testimonial-grid">
-
-          <div className="testimonial-card">
-
-            <div className="stars">★★★★★</div>
-
-            <p>
-              ToolNest saves me a lot of time. The GST Calculator
-              and Currency Converter are amazing.
-            </p>
-
-            <h4>Rahul Sharma</h4>
-
-            <span>Frontend Developer</span>
-
-          </div>
-
-          <div className="testimonial-card">
-
-            <div className="stars">★★★★★</div>
-
-            <p>
-              Beautiful UI and very fast tools.
-              Everything works perfectly.
-            </p>
-
-            <h4>Priya Patel</h4>
-
-            <span>UI Designer</span>
-
-          </div>
-
-          <div className="testimonial-card">
-
-            <div className="stars">★★★★★</div>
-
-            <p>
-              I use ToolNest every day for JSON formatting
-              and QR generation.
-            </p>
-
-            <h4>Aman Gupta</h4>
-
-            <span>Software Engineer</span>
-
-          </div>
-
-        </div>
-
-      </section>
-      <section id="faq" className="faq">
-
-        <h2 className="section-title">
-          Frequently Asked Questions
-        </h2>
-
-        {
-          faqs.map((faq, index) => (
-            <div
-              className="faq-item"
-              key={index}
-            >
-
-              <div
-                className="faq-question"
-                onClick={() => setActiveIndex(
-                  activeIndex === index ? null : index
-                )}
-              >
-
-                <span>{faq.question}</span>
-
-                <span>
-                  {activeIndex === index ? "-" : "+"}
-                </span>
-
-              </div>
-
-              {
-                activeIndex === index && (
-
-                  <div className="faq-answer">
-
-                    {faq.answer}
-
-                  </div>
-
-                )
-              }
-
-            </div>
-          ))
-        }
-
-      </section>
-
-      <section className="featured-tools">
-
-        <h2 className="section-title">
-          Featured Tools
-        </h2>
-
-        <div className="featured-grid">
-
-          {featuredTools.map((tool, index) => (
-
-            <Link
-              key={index}
-              to={tool.path}
-              className="featured-card"
-            >
-
-              <div className="featured-icon">
-                {tool.icon}
-              </div>
-
-              <h3>{tool.title}</h3>
-
-              <p>{tool.desc}</p>
-
-            </Link>
-
-          ))}
-
-        </div>
-
-      </section>
-    </main>
-  );
+  const [category, setCategory] = useState("All tools");
+  const filtered = useMemo(() => tools.filter(tool =>
+    (category === "All tools" || tool.category === category) &&
+    `${tool.name} ${tool.description} ${tool.category}`.toLowerCase().includes(search.toLowerCase())
+  ), [search, category]);
+
+  return <main className="directory-page">
+    <section className="directory-hero">
+      <div className="directory-brand-mark">&lt; / &gt;</div>
+      <p className="eyebrow">A SIMPLE TOOLKIT FOR EVERYDAY WORK</p>
+      <h1>Developer Tools Hub</h1>
+      <p className="directory-intro">Discover useful calculators and essential tools in one place.<br className="desktop-break" /> Search, choose a tool and get things done.</p>
+    </section>
+
+    <section className="directory-stats" aria-label="Tool directory summary">
+      <div className="directory-stat"><span className="stat-icon">▦</span><div><strong>{tools.length}</strong><small>Useful tools</small></div></div>
+      <div className="directory-stat"><span className="stat-icon">✓</span><div><strong>Free</strong><small>Simple access</small></div></div>
+      <div className="directory-stat"><span className="stat-icon">⌘</span><div><strong>6</strong><small>Categories</small></div></div>
+    </section>
+
+    <section className="directory-controls" aria-label="Search and filter tools">
+      <div className="controls-heading"><div><span className="eyebrow">TOOL DIRECTORY</span><h2>Find the right tool</h2></div><span className="result-count">{filtered.length} of {tools.length} tools</span></div>
+      <label className="directory-search"><FaSearch /><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search by tool name or category..." aria-label="Search tools" />{search && <button type="button" onClick={() => setSearch("")}>Clear</button>}</label>
+      <div className="category-filters">{categories.map(item => <button type="button" key={item} className={category === item ? "selected" : ""} onClick={() => setCategory(item)}>{item}</button>)}</div>
+    </section>
+
+    <section className="directory-grid" id="tool-directory" aria-label="Available tools">
+      {filtered.map((tool, index) => <Link to={tool.path} className="directory-card" key={tool.path}>
+        <div className="directory-card-top"><span className={`directory-icon icon-${index % 6}`}>{tool.icon}</span><span className="directory-category">{tool.category}</span></div>
+        <h3>{tool.name}</h3><p>{tool.description}</p>
+        <span className="directory-card-link">Open tool <FaArrowRight /></span>
+      </Link>)}
+      {filtered.length === 0 && <div className="empty-tools"><h3>No tools found</h3><p>Try another search term or choose a different category.</p><button type="button" onClick={() => {setSearch("");setCategory("All tools");}}>Reset filters</button></div>}
+    </section>
+    <section className="directory-note"><strong>Built to stay simple.</strong><span>Use the tools you need, without creating an account.</span></section>
+  </main>;
 }
-
-export default Dashboard;

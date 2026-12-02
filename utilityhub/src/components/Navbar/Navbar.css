@@ -1,171 +1,79 @@
-/* ==========================================
-                NAVBAR
-========================================== */
-
-.navbar{
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    width: 100%;
-    height: 78px;
-
-    padding: 0 55px;
-
-    background: rgba(3,7,18,.80);
-    backdrop-filter: blur(20px);
-
-    border-bottom: 1px solid rgba(255,255,255,.08);
-
-    transition: .35s ease;
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: var(--surface, #ffffff);
+  border-bottom: 1px solid var(--border, #e5e7eb);
 }
 
-/* ==========================================
-                LOGO
-========================================== */
-
-.logo{
-
-    text-decoration: none;
-
-    font-size: 30px;
-
-    font-weight: 800;
-
-    letter-spacing: 1px;
-
-    color: white;
-
-    transition: .35s;
-
+.site-nav {
+  max-width: 1200px;
+  min-height: 70px;
+  margin: auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.logo span{
-
-    color: #8b5cf6;
-
+.site-logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--text, #1f2937);
+  font-size: 22px;
+  font-weight: 800;
 }
 
-.logo:hover{
-
-    transform: scale(1.05);
-
+.logo-symbol {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1f2937;
+  color: #ffffff;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -1px;
 }
 
-/* ==========================================
-             RIGHT SIDE
-========================================== */
-
-.nav-right{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:30px;
-
+.site-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
 }
 
-/* ==========================================
-              NAV LINKS
-========================================== */
-
-.nav-link{
-
-    position:relative;
-
-    text-decoration:none;
-
-    color:#cbd5e1;
-
-    font-size:16px;
-
-    font-weight:600;
-
-    transition:.3s;
-
+.site-nav-links a {
+  color: var(--muted, #64748b);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.2s ease;
 }
 
-.nav-link:hover{
-
-    color:white;
-
+.site-nav-links a:hover,
+.site-nav-links a.active {
+  color: var(--text, #1f2937);
 }
 
-/* Underline Animation */
+@media (max-width: 600px) {
+  .site-nav {
+    padding: 12px 16px;
+  }
 
-.nav-link::after{
+  .site-nav-links {
+    gap: 15px;
+  }
 
-    content:"";
+  .site-nav-links a {
+    font-size: 13px;
+  }
 
-    position:absolute;
-
-    left:0;
-
-    bottom:-8px;
-
-    width:0;
-
-    height:2px;
-
-    background:#8b5cf6;
-
-    border-radius:50px;
-
-    transition:.3s;
-
-}
-
-.nav-link:hover::after{
-
-    width:100%;
-
-}
-
-/* ==========================================
-          THEME TOGGLE
-========================================== */
-
-.nav-right button{
-
-    margin-left:10px;
-
-}
-
-/* ==========================================
-            MOBILE
-========================================== */
-
-@media(max-width:768px){
-
-.navbar{
-
-    padding:0 20px;
-
-    height:70px;
-
-}
-
-.logo{
-
-    font-size:24px;
-
-}
-
-.nav-right{
-
-    gap:16px;
-
-}
-
-.nav-link{
-
-    font-size:14px;
-
-}
-
+  .site-logo {
+    font-size: 19px;
+  }
 }

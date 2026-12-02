@@ -28,7 +28,7 @@ function CurrencyConverter() {
 
       <section className="calculator-box">
         <h1>💱 Currency Converter</h1>
-        <p>Convert money between different currencies instantly.</p>
+        <p>Convert using indicative reference rates. Rates are sample values and may not reflect the current market.</p>
 
         <div className="form-group">
           <label>Amount</label>

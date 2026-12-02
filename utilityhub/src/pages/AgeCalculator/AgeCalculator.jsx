@@ -13,7 +13,8 @@ function AgeCalculator() {
     }
 
     const today = new Date();
-    const dob = new Date(birthDate);
+    const [year, month, day] = birthDate.split("-").map(Number);
+    const dob = new Date(year, month - 1, day);
 
     if (dob > today) {
       setAge({ error: "Date of birth cannot be in the future." });
